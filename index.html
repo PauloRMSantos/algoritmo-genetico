@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carro-IA — Aprendendo a dirigir com Algoritmo Genético</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <header>
+        <h1>🏎️ Carro-IA</h1>
+        <p>Carros que aprendem a dirigir sozinhos usando <strong>algoritmo genético</strong> + <strong>sensores de distância</strong>.</p>
+    </header>
+
+    <main>
+        <section class="palco">
+            <canvas id="tela" width="960" height="600"></canvas>
+            <div id="status" class="status">Pronto para treinar.</div>
+        </section>
+
+        <aside class="painel">
+            <div class="grupo">
+                <h2>Treino</h2>
+                <button id="btnTreinar" class="btn primario">▶ Iniciar treino</button>
+                <button id="btnReiniciar" class="btn">↺ Reiniciar do zero</button>
+                <label class="campo">
+                    Velocidade da simulação: <span id="velocidadeSimLabel">4×</span>
+                    <input type="range" id="velocidadeSim" min="1" max="30" value="4">
+                </label>
+            </div>
+
+            <div class="grupo">
+                <h2>Dirigir (cérebro treinado)</h2>
+                <label class="campo">
+                    Escolha a pista:
+                    <select id="seletorPista">
+                        <option value="0">Pista 1 — Curvas suaves</option>
+                        <option value="1">Pista 2 — Zigue-zague</option>
+                        <option value="2">Pista 3 — Serpentina</option>
+                    </select>
+                </label>
+                <button id="btnDirigir" class="btn primario" disabled>🚗 Dirigir nesta pista</button>
+                <button id="btnTestar" class="btn" disabled>🏁 Testar nas 3 pistas</button>
+            </div>
+
+            <div class="grupo">
+                <h2>Cérebro</h2>
+                <button id="btnSalvar" class="btn" disabled>💾 Salvar cérebro (.json)</button>
+                <label class="btn arquivo">
+                    📂 Carregar cérebro
+                    <input type="file" id="arquivoCarregar" accept="application/json" hidden>
+                </label>
+            </div>
+
+            <div class="grupo estatisticas">
+                <h2>Estatísticas</h2>
+                <div class="linha"><span>Geração</span><strong id="estGeracao">0</strong></div>
+                <div class="linha"><span>Vivos</span><strong id="estVivos">—</strong></div>
+                <div class="barra"><div id="barraVivos"></div></div>
+                <div class="linha"><span>Pista atual</span><strong id="estPista">—</strong></div>
+                <div class="linha"><span>Completaram</span><strong id="estCompletos">0</strong></div>
+                <div class="linha"><span>Melhor aptidão (ger.)</span><strong id="estMelhorGer">0</strong></div>
+                <div class="linha"><span>Melhor aptidão (total)</span><strong id="estMelhorTotal">0</strong></div>
+            </div>
+
+            <details class="grupo ajuda">
+                <summary>Como funciona?</summary>
+                <ul>
+                    <li><strong>Sensores:</strong> 7 raios medem a distância até as paredes (entradas da rede neural).</li>
+                    <li><strong>Aptidão:</strong> quem vai mais longe pontua mais; completar a pista dá bônus. Quem trava ou sai morre.</li>
+                    <li><strong>Evolução:</strong> os melhores são cruzados (crossover) com mutação baixa (4%) a cada geração.</li>
+                    <li><strong>Generalização:</strong> cada geração é avaliada nas 3 pistas — só vence quem aprende a dirigir de verdade.</li>
+                    <li><strong>Concluído:</strong> quando um indivíduo termina as 3 pistas do início ao fim.</li>
+                </ul>
+            </details>
+        </aside>
+    </main>
+
+    <script src="js/util.js"></script>
+    <script src="js/rede-neural.js"></script>
+    <script src="js/pistas.js"></script>
+    <script src="js/carro.js"></script>
+    <script src="js/genetico.js"></script>
+    <script src="js/principal.js"></script>
+</body>
+</html>
